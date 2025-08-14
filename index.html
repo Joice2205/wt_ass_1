@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Travel Dreams</title>
+  <style>
+    body {
+      font-family: 'lora', Georgia, serif;
+      background: #f9f5f2;
+      color: #222;
+      margin: 0;
+    }
+    header {
+      background: #fff;
+      padding: 2em;
+      text-align: center;
+      border-bottom: 2px solid #f0dde0;
+    }
+    h1 {
+      color: #c07c7c;
+      font-family: 'Montserrat', sans-serif;
+    }
+    section {
+      width: 90%;
+      max-width: 900px;
+      margin: 2em auto;
+      background: #fff;
+      padding: 1.5em;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #ddd3dd90;
+      opacity: 0; /* for animation start */
+      animation: fadeSlideIn 0.8s ease forwards;
+    }
+    h2 {
+      color: #c07c7c;
+      font-family: 'Montserrat', sans-serif;
+    }
+    ul, ol {
+      background: #fae4ed;
+      padding: 1em;
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1em;
+    }
+    th, td {
+      border: 1px solid #c07c7c;
+      padding: 0.8em;
+      text-align: center;
+    }
+    th {
+      background-color: #f0dde0;
+    }
+    table tr:hover {
+      background-color: #fae4ed;
+      transition: background-color 0.3s ease;
+    }
+    .gallery img {
+      width: 200px;
+      border-radius: 10px;
+      margin: 0.5em;
+      border: 3px solid #f0dde0;
+      transition: transform 0.4s ease, box-shadow 0.9s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.1) translateY(-5px);
+      box-shadow: 0 10px 30px rgba(158, 25, 25, 0.4);
+    }
+    .gallery {
+    display: flex;
+    flex-wrap: no wrap; /* lets them wrap to the next line if screen is small */
+    justify-content: center; /* centers them horizontally */
+    gap: 1em; /* space between items */
+    }
+   .gallery figure {
+    text-align: center;
+    }
+
+    .drop-zone {
+      border: 2px dashed #c07c7c;
+      padding: 20px;
+      text-align: center;
+      border-radius: 10px;
+      margin: 1em 0;
+      transition: transform 0.3s ease;
+    }
+    .drop-zone:hover {
+      transform: scale(1.02);
+      animation: borderGlow 1.5s infinite ease-in-out;
+    }
+    footer {
+      background: #f0dde0;
+      color: #c07c7c;
+      text-align: center;
+      padding: 1em;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+    }
+
+    /* Sound UI */
+    #soundPrompt {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(0,0,0,0.35);
+      z-index: 9999;
+    }
+    #soundPrompt .card {
+      background: #fff;
+      color: #c07c7c;
+      border: 2px solid #f0dde0;
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+    }
+    #enableSoundBtn {
+      margin-top: 0.75rem;
+      background: #c07c7c;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    #soundToggle {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      z-index: 9998;
+      background: #fff;
+      color: #c07c7c;
+      border: 2px solid #f0dde0;
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    /* Animations */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(192, 124, 124, 0.6);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 12px 6px rgba(192, 124, 124, 0.3);
+      }
+    }
+    @keyframes borderGlow {
+      0% {
+        box-shadow: 0 0 5px #c07c7c;
+      }
+      50% {
+        box-shadow: 0 0 20px #f0dde0;
+      }
+      100% {
+        box-shadow: 0 0 5px #c07c7c;
+      }
+    }
+
+    /* Delay for each section */
+    section:nth-of-type(1) { animation-delay: 0.2s; }
+    section:nth-of-type(2) { animation-delay: 0.4s; }
+    section:nth-of-type(3) { animation-delay: 0.6s; }
+    section:nth-of-type(4) { animation-delay: 0.8s; }
+    section:nth-of-type(5) { animation-delay: 1s; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Dream Destinations</h1>
+    <p style="color:#c07c7c; font-size: 20px;">Maybe not today, maybe not tomorrow… but someday I’ll be there</p>
+  </header>
+
+  <audio id="bgMusic" autoplay loop muted playsinline preload="auto">
+    <source src="lovemelikeyoudonotification-9607.mp3" type="audio/mp3">
+    Your browser does not support the audio element.
+  </audio>
+
+  <div id="soundPrompt">
+    <div class="card">
+      <div>🔈 Autoplay sound is blocked by your browser.</div>
+      <button id="enableSoundBtn">Enable Sound</button>
+    </div>
+  </div>
+
+  <button id="soundToggle" aria-live="polite">🔈 Music: Off</button>
+
+  <section>
+    <h2>Top 5 Dream Destinations</h2>
+    <ol>
+      <li>Paris, France</li>
+      <li>Greece</li>
+      <li>China</li>
+      <li>Norway</li>
+      <li>USA</li>
+    </ol>
+
+    <h2>Things to do in Paris</h2>
+    <ul>
+      <li>Stroll along the Seine and see the Eiffel Tower</li>
+      <li>Visit the Louvre Museum</li>
+      <li>Eat French pastries</li>
+      <li>Explore Notre-Dame Cathedral</li>
+      <li>Try Street Food-falafel</li>
+    </ul>
+    <h2>Things to do in Greece</h2>
+    <ul>
+      <li>Visit Santorini for breathtaking sunsets from Oia</li>
+      <li>Swimming in Balos</li>
+      <li>Hiking in Crete</li>
+      <li>Eat Souvlaki & Gyros</li>
+      <li>Eat at seaside tavernas</li>
+    </ul>
+    <h2>Things to do in China</h2>
+    <ul>
+      <li>Disney land,Shanghai</li>
+      <li>Giant Panda Breeding Center,Chengdu</li>
+      <li>Visit Xitang Water Town</li>
+      <li>Paragliding at Simatai Great Wall</li>
+      <li>Eat Roujiamo</li>
+    </ul>
+    <h2>Things to do in Norway</h2>
+    <ul>
+      <li>Paddle through tranquil fjords</li>
+      <li>Spend a night in a lighthouse along Norway’s rugged coastline</li>
+      <li>Visit Lofoten Islands</li>
+      <li>Aurora Borealis</li>
+      <li>Eat Brunost</li>
+    </ul>
+    <h2>Things to do in USA</h2>
+    <ul>
+      <li>Visit the Statue of Liberty, Times Square</li>
+      <li>Christmas in New York</li>
+      <li>Day trips to Red Rock Canyon.</li>
+      <li>Try New York Bagels & Pizza</li>
+      <li>Eat Apple Pie, Cheesecake (NYC)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Destination Comparison</h2>
+    <table>
+      <tr>
+        <th>Place</th>
+        <th>Best Time to Visit</th>
+        <th>Budget</th>
+        <th>Rating</th>
+      </tr>
+      <tr>
+        <td>Paris</td>
+        <td>March–May (Spring), Sep–Oct (Fall); also June–Aug (Summer)</td>
+        <td>For(5 days)₹1,10,000–₹2,50,000 (budget–mid)</td>
+        <td>★★★★★</td>
+      </tr>
+      <tr>
+        <td>Norway</td>
+        <td>June–August (Summer)</td>
+        <td>For(7-10 days)₹1,30,000–₹2,50,000 (budget–mid)</td>
+        <td>★★★★☆</td>
+      </tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Photo Gallery</h2>
+    <div class="gallery">
+      <figure>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStZG4hqhJSkFCv6jCoKdn66qqJ-vhqRbPWeg&s" alt="Eiffel Tower" height="178px" draggable="true">
+      <figcaption>Paris - The City of Light</figcaption>
+      </figure><figure>
+      <img src="https://www.followmeaway.com/wp-content/uploads/2020/08/christmas-in-new-york-city-1.jpg" alt="christmas in newyork" height="178px" draggable="true">
+      <figcaption>Christmas in New York</figcaption>
+      </figure><figure>
+      <img src="https://res.klook.com/image/upload/q_85/c_fill,w_750/v1732157361/ku7urrnmcgwoeioshoj9.jpg" alt="christmas in newyork" height="178px" draggable="true">
+      <figcaption>Disneyland,Shanghai </figcaption>
+      </figure>
+    </div>
+    <div class="drop-zone">
+      Drop your favorite destination image here!
+    </div>
+  </section>
+
+  <section>
+    <h2>Plan Your Trip</h2>
+    <form>
+      <label>Preferred Season:
+        <select>
+          <option>Spring</option>
+          <option>Summer</option>
+          <option>Autumn</option>
+          <option>Winter</option>
+        </select>
+      </label><br><br>
+      <label>Planned Trip Date:
+        <input type="date">
+      </label><br><br>
+      <label>Budget Preference:
+        <input type="range" min="500" max="5000" step="100">
+      </label>
+    </form>
+  </section>
+
+  <section>
+    <h1>Dream in Video</h1>
+    <video width="320" height="240" controls>
+      <source src="eiffel tower.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <footer>
+    &copy; 2025 My Travel Diary
+  </footer>
+
+  <script>
+    const bg = document.getElementById('bgMusic');
+    const promptEl = document.getElementById('soundPrompt');
+    const enableBtn = document.getElementById('enableSoundBtn');
+    const toggleBtn = document.getElementById('soundToggle');
+    const PREF_KEY = 'musicPref';
+    const savedPref = localStorage.getItem(PREF_KEY);
+
+    function setToggleLabel() {
+      toggleBtn.textContent = bg.paused ? '🔈 Music: Off' : '🔊 Music: On';
+    }
+
+    async function tryMutedAutoplay() {
+      if (savedPref === 'off') {
+        bg.muted = true;
+        bg.pause();
+        setToggleLabel();
+        return;
+      }
+      bg.muted = true;
+      bg.volume = 1;
+      try {
+        await bg.play();
+        if (!localStorage.getItem('hasInteractedForSound')) {
+          promptEl.style.display = 'grid';
+        }
+      } catch (e) {
+        promptEl.style.display = 'grid';
+      }
+      setToggleLabel();
+    }
+
+    function enableSound() {
+      localStorage.setItem('hasInteractedForSound', '1');
+      promptEl.style.display = 'none';
+      bg.muted = false;
+      bg.volume = 0;
+      bg.play().then(() => {
+        let v = 0;
+        const step = 0.05;
+        const id = setInterval(() => {
+          v += step;
+          bg.volume = Math.min(v, 1);
+          if (v >= 1) clearInterval(id);
+        }, 100);
+        localStorage.setItem(PREF_KEY, 'on');
+        setToggleLabel();
+      }).catch(() => {});
+    }
+
+    ['pointerdown', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, function once() {
+        if (bg.muted || bg.paused) enableSound();
+        window.removeEventListener(evt, once);
+      }, { once: true });
+    });
+
+    enableBtn.addEventListener('click', enableSound);
+
+    toggleBtn.addEventListener('click', () => {
+      if (bg.paused) {
+        localStorage.setItem(PREF_KEY, 'on');
+        enableSound();
+      } else {
+        bg.pause();
+        localStorage.setItem(PREF_KEY, 'off');
+        setToggleLabel();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', tryMutedAutoplay);
+  </script>
+</body>
+</html>
